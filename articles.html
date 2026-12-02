@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles &amp; Research — ANDIHERMANTO.INFO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <div class="subpage-wrapper">
+        <!-- Header Sub-halaman -->
+        <header class="subpage-header">
+            <h1 class="site-brand">
+                <a href="index.html">ANDIHERMANTO.INFO</a>
+            </h1>
+
+            <div class="sub-recent">
+                <a href="articles.html">RECENT UPDATES</a>
+            </div>
+
+            <!-- Menu Horizontal 2 Baris -->
+            <nav class="top-nav" aria-label="Navigasi Halaman">
+                <div class="nav-row">
+                    <a href="books.html">BOOKS</a>
+                    <a href="articles.html" class="current">ARTICLES</a>
+                    <a href="software.html">SOFTWARE &amp; LABS</a>
+                    <a href="teaching.html">TEACHING</a>
+                    <a href="bios.html">BIOS</a>
+                </div>
+                <div class="nav-row">
+                    <a href="talks.html">TALKS</a>
+                    <a href="editorial.html">EDITORIAL</a>
+                    <a href="media.html">MEDIA &amp; VIDEO</a>
+                    <a href="about.html">ABOUT</a>
+                </div>
+            </nav>
+        </header>
+
+        <hr class="thin-rule">
+
+        <!-- Konten Daftar Arsip -->
+        <main class="archive-content">
+            <h2 class="section-heading">ARTICLES &amp; PUBLICATIONS</h2>
+
+            <p id="search-status" class="search-status" style="display:none;"></p>
+
+            <ul class="chomsky-list" id="archive-list">
+                <li>
+                    <a href="#">Analisis Volatilitas Pasar Saham pada Emerging Markets.</a> <em>Jurnal Riset Rumpun Ilmu Ekonomi (JURRIE)</em>. April 30, 2026.
+                </li>
+                <li>
+                    <a href="#">Fundamental Irrelevance in Emerging Markets: A Comparative Analysis of Blue-Chip and Speculative Stocks in Indonesia.</a> <em>Submitted to Borsa Istanbul Review</em>. January 2026.
+                </li>
+                <li>
+                    <a href="#">Pengaruh Harga Emas dan Harga Bitcoin terhadap Indeks Saham Sektor Keuangan di Indonesia.</a> <em>Empirical Time-Series Working Paper</em>. November 2026.
+                </li>
+                <li>
+                    <a href="#">Transformasi Pembelajaran Digital Marketing Berbasis AI dan Data-Driven Decision Making.</a> <em>Digital Marketing Action Lab Proposal (FEB UNM)</em>. November 2026.
+                </li>
+                <li>
+                    <a href="https://sentimen.ai.id" target="_blank" rel="noopener">Sentimen.ai.id: Platform Analisis Sentimen Media Sosial Berbasis NLP untuk Ekosistem Ekonomi Digital.</a> <em>Hak Cipta Program Komputer DJKI Kemenkumham</em>. November 2026.
+                </li>
+                <li>
+                    <a href="https://seo.findstock.id" target="_blank" rel="noopener">SEOFindX: Platform Audit On-Page dan Technical SEO untuk Digital Marketing.</a> <em>Hak Cipta Program Komputer DJKI Kemenkumham</em>. November 2026.
+                </li>
+                <li>
+                    <a href="https://findstock.id" target="_blank" rel="noopener">FindStock.Id: Platform Data Pasar Saham Indonesia.</a> (With Syahril, S.E., M.Si.). <em>Open Financial Data Portal</em>. January 2026.
+                </li>
+                <li>
+                    <a href="#">Kepatuhan Pajak Korporasi pada Industri Pasar Modal Indonesia.</a> <em>Kajian Kebijakan Fiskal &amp; Pasar Modal</em>. 2024.
+                </li>
+                <li>
+                    <a href="#">Volatilitas Indeks Saham LQ45 dan Pertumbuhan Ekonomi Indonesia.</a> <em>Jurnal Internasional Terindeks Copernicus</em>. 2023.
+                </li>
+            </ul>
+        </main>
+
+        <!-- Footer Sub-halaman -->
+        <footer class="subpage-footer">
+            <div class="footer-brand">
+                <a href="index.html">ANDIHERMANTO.INFO</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script sederhana agar kotak Search di Homepage bisa menyaring daftar ini -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const query = params.get('q');
+        if (query && query.trim() !== '') {
+            const keyword = query.toLowerCase();
+            const items = document.querySelectorAll('#archive-list li');
+            let count = 0;
+            items.forEach(item => {
+                if (item.textContent.toLowerCase().includes(keyword)) {
+                    count++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            const status = document.getElementById('search-status');
+            status.style.display = 'block';
+            status.innerHTML = `Menampilkan ${count} hasil untuk kata kunci: "<strong>${query}</strong>" (<a href="articles.html">Tampilkan semua</a>)`;
+        }
+    </script>
+
+</body>
+</html>
