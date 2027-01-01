@@ -238,7 +238,7 @@ a {
     grid-area: 1 / 2;
 }
 
-.home img {
+.home figure img {
     display: block;
     width: 100%;
     height: auto;
